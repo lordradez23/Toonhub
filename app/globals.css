@@ -25,10 +25,26 @@ body {
   font-family: 'Inter', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: #F4845F;
 }
 
 a {
   text-decoration: none;
   color: inherit;
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    filter: blur(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.animate-fade-in-out {
+  animation: fadeInOut 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
