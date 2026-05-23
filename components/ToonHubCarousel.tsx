@@ -105,49 +105,49 @@ export default function ToonHubCarousel() {
     switch (role) {
       case 'center':
         return {
-          transform: `translateX(-50%) scale(${isMobile ? 1.1 : 1.45})`,
+          transform: `translateX(-50%) scale(${isMobile ? 1.05 : 1.45})`,
           filter: 'blur(0px)',
           opacity: 1,
           zIndex: 20,
           left: '50%',
-          height: isMobile ? '60%' : '85%',
-          bottom: isMobile ? '20%' : '5%',
+          height: isMobile ? '55%' : '85%',
+          bottom: isMobile ? '24%' : '5%',
           transition,
           willChange: 'transform, filter, opacity',
         };
       case 'left':
         return {
-          transform: 'translateX(-50%) scale(0.85)',
-          filter: 'blur(4px)',
-          opacity: 0.6,
+          transform: 'translateX(-50%) scale(0.75)',
+          filter: 'blur(6px)',
+          opacity: 0.4,
           zIndex: 10,
-          left: isMobile ? '15%' : '25%',
-          height: isMobile ? '16%' : '24%',
-          bottom: isMobile ? '30%' : '15%',
+          left: isMobile ? '10%' : '25%',
+          height: isMobile ? '14%' : '24%',
+          bottom: isMobile ? '35%' : '15%',
           transition,
           willChange: 'transform, filter, opacity',
         };
       case 'right':
         return {
-          transform: 'translateX(-50%) scale(0.85)',
-          filter: 'blur(4px)',
-          opacity: 0.6,
+          transform: 'translateX(-50%) scale(0.75)',
+          filter: 'blur(6px)',
+          opacity: 0.4,
           zIndex: 10,
-          left: isMobile ? '85%' : '75%',
-          height: isMobile ? '16%' : '24%',
-          bottom: isMobile ? '30%' : '15%',
+          left: isMobile ? '90%' : '75%',
+          height: isMobile ? '14%' : '24%',
+          bottom: isMobile ? '35%' : '15%',
           transition,
           willChange: 'transform, filter, opacity',
         };
       case 'back':
         return {
-          transform: 'translateX(-50%) scale(0.7)',
-          filter: 'blur(8px)',
-          opacity: 0.4,
+          transform: 'translateX(-50%) scale(0.6)',
+          filter: 'blur(10px)',
+          opacity: 0.2,
           zIndex: 5,
           left: '50%',
-          height: isMobile ? '13%' : '20%',
-          bottom: isMobile ? '30%' : '15%',
+          height: isMobile ? '12%' : '20%',
+          bottom: isMobile ? '35%' : '15%',
           transition,
           willChange: 'transform, filter, opacity',
         };
@@ -205,13 +205,13 @@ export default function ToonHubCarousel() {
               key={activeIndex}
               style={{
                 fontFamily: "'Anton', sans-serif",
-                fontSize: 'clamp(80px, 22vw, 320px)',
+                fontSize: 'clamp(60px, 18vw, 320px)',
                 fontWeight: 900,
                 color: 'white',
-                opacity: 0.9,
+                opacity: 0.85,
                 lineHeight: 1,
                 textTransform: 'uppercase',
-                letterSpacing: '-0.02em',
+                letterSpacing: '-0.01em',
                 whiteSpace: 'nowrap',
                 animation: 'fadeInOut 650ms cubic-bezier(0.4,0,0.2,1)',
               }}
@@ -315,34 +315,36 @@ export default function ToonHubCarousel() {
         <div
           style={{
             position: 'absolute',
-            bottom: isMobile ? '1.5rem' : '4rem',
+            bottom: isMobile ? '2.5rem' : '4rem',
             left: isMobile ? '1.5rem' : '4rem',
             right: isMobile ? '1.5rem' : '4rem',
             zIndex: 60,
             display: 'flex',
+            flexDirection: isMobile ? 'column' : 'row',
             justifyContent: 'space-between',
-            alignItems: 'flex-end',
-            gap: '2rem',
+            alignItems: isMobile ? 'flex-start' : 'flex-end',
+            gap: isMobile ? '1.5rem' : '2rem',
           }}
         >
           {/* Left Side: Product Info + Nav */}
-          <div style={{ maxWidth: 450 }}>
+          <div style={{ maxWidth: 450, width: '100%' }}>
             <div
               style={{
                 display: 'flex',
-                alignItems: 'center',
-                gap: '1rem',
-                marginBottom: '1rem',
+                alignItems: isMobile ? 'flex-start' : 'center',
+                flexDirection: isMobile ? 'column' : 'row',
+                gap: isMobile ? '0.5rem' : '1rem',
+                marginBottom: isMobile ? '1rem' : '1rem',
               }}
             >
               <h1
                 style={{
                   fontWeight: 900,
                   textTransform: 'uppercase',
-                  letterSpacing: '0.02em',
-                  fontSize: isMobile ? '1.25rem' : '32px',
+                  letterSpacing: '0.01em',
+                  fontSize: isMobile ? 'clamp(1.25rem, 8vw, 2.5rem)' : '32px',
                   color: 'white',
-                  lineHeight: 1.1,
+                  lineHeight: 1,
                   margin: 0,
                 }}
               >
@@ -350,14 +352,15 @@ export default function ToonHubCarousel() {
               </h1>
               <span
                 style={{
-                  fontSize: '0.85rem',
-                  fontWeight: 700,
+                  fontSize: isMobile ? '0.75rem' : '0.85rem',
+                  fontWeight: 800,
                   color: 'white',
-                  background: 'rgba(255,255,255,0.2)',
-                  padding: '4px 10px',
+                  background: 'rgba(255,255,255,0.25)',
+                  padding: '4px 12px',
                   borderRadius: '20px',
                   letterSpacing: '0.05em',
                   whiteSpace: 'nowrap',
+                  backdropFilter: 'blur(4px)',
                 }}
               >
                 {IMAGES[activeIndex].price}
@@ -407,7 +410,6 @@ export default function ToonHubCarousel() {
                     ADD TO BAG
                   </button>
 
-                  {/* Nav buttons inside info block for better grouping */}
                   <div style={{ display: 'flex', gap: '0.75rem' }}>
                     {(
                       [
@@ -450,67 +452,93 @@ export default function ToonHubCarousel() {
             )}
 
             {isMobile && (
-              <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1rem' }}>
-                {(
-                  [
-                    { dir: 'prev' as Direction, Icon: ArrowLeft },
-                    { dir: 'next' as Direction, Icon: ArrowRight },
-                  ] as const
-                ).map(({ dir, Icon }) => (
-                  <button
-                    key={dir}
-                    onClick={() => navigate(dir)}
-                    style={{
-                      width: '3rem',
-                      height: '3rem',
-                      borderRadius: '50%',
-                      border: '2px solid white',
-                      backgroundColor: 'transparent',
-                      color: 'white',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    <Icon size={20} strokeWidth={2.5} />
-                  </button>
-                ))}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', width: '100%', marginTop: '0.5rem' }}>
+                <div style={{ display: 'flex', gap: '0.75rem' }}>
+                  {(
+                    [
+                      { dir: 'prev' as Direction, Icon: ArrowLeft },
+                      { dir: 'next' as Direction, Icon: ArrowRight },
+                    ] as const
+                  ).map(({ dir, Icon }) => (
+                    <button
+                      key={dir}
+                      onClick={() => navigate(dir)}
+                      style={{
+                        width: '3.25rem',
+                        height: '3.25rem',
+                        borderRadius: '50%',
+                        border: '2px solid white',
+                        backgroundColor: 'transparent',
+                        color: 'white',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'pointer',
+                        padding: 0,
+                      }}
+                    >
+                      <Icon size={22} strokeWidth={2.5} />
+                    </button>
+                  ))}
+                </div>
+
+                <a
+                  href="#"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    fontFamily: "'Anton', sans-serif",
+                    fontSize: 'clamp(18px, 6vw, 24px)',
+                    fontWeight: 400,
+                    color: 'white',
+                    opacity: 0.95,
+                    letterSpacing: '0.02em',
+                    textTransform: 'uppercase',
+                    textDecoration: 'none',
+                    paddingBottom: '0.4rem',
+                  }}
+                >
+                  DISCOVER
+                  <ArrowRight size={22} strokeWidth={2.5} />
+                </a>
               </div>
             )}
           </div>
 
-          {/* Right Side: Discover link */}
-          <a
-            href="#"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.6rem',
-              fontFamily: "'Anton', sans-serif",
-              fontSize: 'clamp(18px, 3.5vw, 42px)',
-              fontWeight: 400,
-              color: 'white',
-              opacity: 0.95,
-              letterSpacing: '0.05em',
-              textTransform: 'uppercase',
-              textDecoration: 'none',
-              transition: 'opacity 0.2s, transform 0.2s',
-              flexShrink: 0,
-              paddingBottom: '0.5rem',
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.opacity = '1';
-              (e.currentTarget as HTMLAnchorElement).style.transform = 'translateX(5px)';
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.opacity = '0.95';
-              (e.currentTarget as HTMLAnchorElement).style.transform = 'translateX(0)';
-            }}
-          >
-            DISCOVER SERIES
-            <ArrowRight size={isMobile ? 24 : 36} strokeWidth={2.5} />
-          </a>
+          {/* Right Side: Discover link (Desktop only) */}
+          {!isMobile && (
+            <a
+              href="#"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.6rem',
+                fontFamily: "'Anton', sans-serif",
+                fontSize: 'clamp(18px, 3.5vw, 42px)',
+                fontWeight: 400,
+                color: 'white',
+                opacity: 0.95,
+                letterSpacing: '0.05em',
+                textTransform: 'uppercase',
+                textDecoration: 'none',
+                transition: 'opacity 0.2s, transform 0.2s',
+                flexShrink: 0,
+                paddingBottom: '0.5rem',
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLAnchorElement).style.opacity = '1';
+                (e.currentTarget as HTMLAnchorElement).style.transform = 'translateX(5px)';
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLAnchorElement).style.opacity = '0.95';
+                (e.currentTarget as HTMLAnchorElement).style.transform = 'translateX(0)';
+              }}
+            >
+              DISCOVER SERIES
+              <ArrowRight size={36} strokeWidth={2.5} />
+            </a>
+          )}
         </div>
       </div>
     </div>
