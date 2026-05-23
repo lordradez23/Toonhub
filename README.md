@@ -1,10 +1,10 @@
-# TOONHUB 🎨
+# TOONHUB
 
 A full-viewport hero carousel for **TOONHUB** — a 3D character figurine showcase. Built with **Next.js 16**, **TypeScript**, and vanilla CSS-in-JS (no Tailwind). Just playing around with carousel interactions and smooth animated transitions.
 
 ---
 
-## ✨ Features
+## Features
 
 - **Animated 3D Carousel** — 4-slot carousel with center, left, right, and back positions. Each slot has its own scale, blur, opacity, and `z-index` so figures feel layered and dimensional.
 - **Smooth Transitions** — All positional changes animate at 650ms with a custom `cubic-bezier(0.4, 0, 0.2, 1)` easing for a polished, fluid feel.
@@ -16,7 +16,7 @@ A full-viewport hero carousel for **TOONHUB** — a 3D character figurine showca
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 > **Windows users:** If you hit a 500 error on first launch (a known `.next` cache file-locking issue on Windows), run the clean-start command below instead.
 
@@ -32,7 +32,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## 🗂 Project Structure
+## Project Structure
 
 ```
 toonhub/
@@ -47,7 +47,7 @@ toonhub/
 
 ---
 
-## 🎠 Playing Around with the Carousel
+## Playing Around with the Carousel
 
 The carousel logic lives entirely in `components/ToonHubCarousel.tsx`. Here are some things you can tweak to experiment:
 
@@ -63,7 +63,7 @@ The carousel logic lives entirely in `components/ToonHubCarousel.tsx`. Here are 
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 - [Next.js 16](https://nextjs.org/) — React framework
 - [React 19](https://react.dev/) — UI library
